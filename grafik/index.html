@@ -630,7 +630,7 @@ mark{background:color-mix(in srgb,var(--ac) 35%,transparent);color:inherit;borde
 
 #topMore{display:none}
 #top.f1 :is(#alarmBtn,#replayBtn,#layBtn,#cmdBtn) .lbl,#top.f1 #cmdBtn kbd{display:none}
-#top.f2 :is(#indBtn,#bkBtn) .lbl{display:none}
+#top.f2 :is(#indBtn,#bkBtn,#shareBtn) .lbl{display:none}
 #top.f3 :is(#undoBtn,#redoBtn,#favBtn,#shotBtn,#fsBtn,#cmpBtn){display:none}#top.f3 #topMore{display:flex}
 #top.f4 #tfFav>*:nth-child(n+5):not(.on){display:none}
 #top.f5 :is(#replayBtn,#typeBtn){display:none}
@@ -678,6 +678,24 @@ svg.i.dx .d{fill:currentColor;fill-opacity:.14;stroke:none;transition:fill-opaci
 :is(.on,.act) > svg.i.dx .d,[data-sp].on svg.i.dx .d{fill:var(--ac);fill-opacity:.3}
 [data-sp].on{color:var(--ac)}
 .hb.bkb.on svg.i.dx .d{fill:#22b07d;fill-opacity:.3}
+
+.hb.shb{color:var(--ink)}
+.shw{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:18px;align-items:start}
+.shprev{background:var(--bg);border:1px solid var(--ln);border-radius:12px;padding:12px;display:grid;place-items:center;min-height:300px}
+.shimg img{display:block;max-width:100%;max-height:62vh;border-radius:10px;box-shadow:0 10px 30px rgba(0,0,0,.4)}
+.shfmt{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.shfmt button{display:flex;flex-direction:column;align-items:center;gap:4px;padding:10px 6px;border-radius:10px;border:1px solid var(--ln);background:var(--hv);color:var(--ink);font:inherit;cursor:pointer}
+.shfmt button.on{border-color:var(--ac);background:color-mix(in srgb,var(--ac) 12%,transparent)}
+.shfmt span{font-size:12.5px;font-weight:700}.shfmt small{font-size:10.5px;color:var(--mu);text-align:center;line-height:1.3}
+.shr{display:block;border:2px solid currentColor;border-radius:3px;opacity:.7}.shr.sq{width:20px;height:20px}.shr.st{width:14px;height:24px}.shr.wd{width:28px;height:16px}
+.shopt .fld{display:flex;flex-direction:column;align-items:stretch;gap:6px;margin-bottom:12px}.shopt .fld>label{font-size:12px;color:var(--mu)}.shopt textarea{width:100%;box-sizing:border-box}
+.shopt .ck a{color:var(--ac)}
+.shact{display:flex;flex-wrap:wrap;gap:8px;margin:14px 0}
+.shlink{padding:12px;border-radius:10px;border:1px solid var(--ln);display:flex;flex-direction:column;gap:6px;font-size:12.5px;color:var(--mu)}.shlink b{color:var(--ink);font-size:13px}
+.shli{display:flex;gap:6px}.shli input{flex:1;min-width:0;height:32px;border-radius:7px;border:1px solid var(--ln);background:var(--bg);color:var(--ink);padding:0 9px;font:inherit;font-size:12px}
+#shBar{position:fixed;left:50%;top:56px;transform:translateX(-50%);z-index:40;display:flex;align-items:center;gap:10px;padding:8px 10px 8px 14px;border-radius:12px;background:color-mix(in srgb,var(--pn) 92%,transparent);border:1px solid var(--ac);box-shadow:0 10px 30px rgba(0,0,0,.45);backdrop-filter:blur(10px);max-width:calc(100vw - 20px);font-size:13px}
+#shBar .shbt{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}#shBar .btn{flex:none}
+@media(max-width:760px){.shw{grid-template-columns:1fr}.shimg img{max-height:42vh}#shBar{flex-wrap:wrap;top:auto;bottom:70px}}
 </style>
 </head>
 <body>
@@ -706,6 +724,7 @@ svg.i.dx .d{fill:currentColor;fill-opacity:.14;stroke:none;transition:fill-opaci
  <button class="hb" id="favBtn" title="Favori araçlar çubuğunu göster/gizle"><i data-ic="star"></i></button>
  <button class="hb" id="topMore" title="Diğer"><svg class="i" width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><circle cx="5" cy="12" r="1.8"/><circle cx="12" cy="12" r="1.8"/><circle cx="19" cy="12" r="1.8"/></svg></button>
  <button class="hb" id="cfgBtn" title="Grafik ayarları ve temalar"><i data-ic="gear"></i></button>
+ <button class="hb shb" id="shareBtn" title="Paylaş — görsel kart ve analiz bağlantısı"><i data-ic="share"></i><span class="lbl">Paylaş</span></button>
  <button class="hb" id="shotBtn" title="Ekran görüntüsü al"><i data-ic="camera"></i></button>
  <button class="hb" id="fsBtn" title="Tam ekran"><i data-ic="full"></i></button>
  <button class="hb prb" id="prfBtn" title="Profilim"></button>
@@ -781,7 +800,7 @@ svg.i.dx .d{fill:currentColor;fill-opacity:.14;stroke:none;transition:fill-opaci
 const URLQ=new URLSearchParams(location.search);const APP_NAME='ProGrafik'; // uygulama adı: yalnızca burayı değiştirin
 const LC=window.LightweightCharts;
 const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
-const ls={get(k,d){try{const v=localStorage.getItem('otc_'+k);return v==null?d:JSON.parse(v)}catch(e){return d}},set(k,v){try{localStorage.setItem('otc_'+k,JSON.stringify(v))}catch(e){}}};
+const ls={get(k,d){try{const v=localStorage.getItem('otc_'+k);return v==null?d:JSON.parse(v)}catch(e){return d}},set(k,v){try{if(typeof S!=='undefined'&&S.shared&&(k==='inds'||k==='key'||k==='tf'||k.startsWith('d_')))return;localStorage.setItem('otc_'+k,JSON.stringify(v))}catch(e){}}};
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const uid=()=>Math.random().toString(36).slice(2,10);
 const clone=o=>JSON.parse(JSON.stringify(o));
@@ -946,6 +965,7 @@ const DX={
  search:'<circle class="d" cx="11" cy="11" r="6.5"/><circle cx="11" cy="11" r="6.5"/><path d="M20.5 20.5l-4.8-4.8"/>',
  star:'<path class="d" d="M12 3l2.7 5.6 6.1.9-4.4 4.3 1 6.1L12 17l-5.4 2.9 1-6.1L3.2 9.5l6.1-.9z"/><path d="M12 3l2.7 5.6 6.1.9-4.4 4.3 1 6.1L12 17l-5.4 2.9 1-6.1L3.2 9.5l6.1-.9z"/>',
  fx:'<path d="M11.5 4.5c-2.2-.4-3.4.6-3.8 2.8L5.6 18.6c-.4 2-1.4 2.7-3 2.4"/><path d="M4.5 10.5h7"/><path d="M13.5 10l6.5 8.5M20 10l-6.5 8.5"/>',
+ share:'<circle class="d" cx="18" cy="5.5" r="2.8"/><circle class="d" cx="6" cy="12" r="2.8"/><circle class="d" cx="18" cy="18.5" r="2.8"/><circle cx="18" cy="5.5" r="2.8"/><circle cx="6" cy="12" r="2.8"/><circle cx="18" cy="18.5" r="2.8"/><path d="M8.5 10.7l7-3.9M8.5 13.3l7 3.9"/>',
  bank:'<path class="d" d="M4.5 10h15v9h-15z"/><path d="M3 10l9-6.2 9 6.2zM6 10v9M10 10v9M14 10v9M18 10v9M3 20.5h18"/>',
  user:'<circle class="d" cx="12" cy="9" r="4.2"/><circle cx="12" cy="9" r="4.2"/><path d="M4.5 20.5a7.5 7.5 0 0115 0"/>',
  lay1:'<rect class="d" x="3.5" y="4.5" width="17" height="15" rx="3"/><rect x="3.5" y="4.5" width="17" height="15" rx="3"/>',
@@ -2178,7 +2198,7 @@ $('#q').addEventListener('keydown',e=>{const n=qItems().length;if(e.key==='Arrow
 $('#qlist').addEventListener('click',e=>{const r=e.target.closest('[data-k]');if(r)chooseSym(r.dataset.k)});
 $('#cmpBtn').onclick=()=>openSym('cmp');
 function chooseSym(k){closeModal('mSym');S.symRec=[k,...(S.symRec||[]).filter(x=>x!==k)].slice(0,12);ls.set('symRec',S.symRec);if(qMode==='cmp'){if(k!==S.key&&!S.cmp.includes(k)){S.cmp.push(k);S.cmp=S.cmp.slice(-5);ls.set('cmp',S.cmp);loadCmp()}return}if(qMode.startsWith('mc')){const i=+qMode.slice(2);S.mcs[i]={...(S.mcs[i]||{tf:'1h'}),key:k};ls.set('mcs',S.mcs);if(MCS[i])loadMc(MCS[i]);return}if(qMode==='add'){if(!S.wl.includes(k)){S.wl.push(k);ls.set('wl',S.wl);renderWl()}}else pick(k)}
-function pick(k){if(k===S.key)return;S.key=k;ls.set('key',k);S.sel=null;loadChart()}
+function pick(k){if(k===S.key)return;if(S.shared){location.href=location.pathname+'?k='+encodeURIComponent(k);return}S.key=k;ls.set('key',k);S.sel=null;loadChart()}
 $('#symBtn').onclick=()=>openSym('pick');$('#addWl').onclick=()=>openSym('add');
 
 // ---------------- modal / popup yardımcıları ----------------
@@ -2266,7 +2286,7 @@ const COLORS=['#2962ff','#f23645','#089981','#ff9800','#9c27b0','#00bcd4','#ffeb
 const svg=$('#draw'),mainEl=$('#main');
 let grpCur=ls.get('grp',GROUPS.map(g=>g[0]));
 const isDraw=t=>!!NEED[t]||t==='brush'||t==='hl'||t==='zoom'||t==='replay';
-function loadDraws(){S.draws=ls.get('d_'+S.key,[]);S.hist={u:[],r:[]};S.sel=null;S.pending=null;dirty();updUndo()}
+function loadDraws(){S.draws=S.shared&&S.shared.k===S.key?clone(S.shared.d||[]):ls.get('d_'+S.key,[]);S.hist={u:[],r:[]};S.sel=null;S.pending=null;dirty();updUndo()}
 function saveDraws(){ls.set('d_'+S.key,S.draws);updUndo();renderObj()}
 function snap(){S.hist.u.push(JSON.stringify(S.draws));if(S.hist.u.length>100)S.hist.u.shift();S.hist.r=[];updUndo()}
 function undo(){if(!S.hist.u.length)return;S.hist.r.push(JSON.stringify(S.draws));S.draws=JSON.parse(S.hist.u.pop());S.sel=null;saveDraws();dirty()}
@@ -2873,13 +2893,7 @@ $('#favBtn').onclick=()=>{S.favOn=!S.favOn;ls.set('favOn',S.favOn);renderFav()};
 
 // ---------------- ekran görüntüsü ----------------
 $('#shotBtn').onclick=async()=>{try{
- const parts=[main.takeScreenshot(),...subs.map(p=>p.chart.takeScreenshot())],w=parts[0].width,h=parts.reduce((s,c)=>s+c.height,0),r=parts[0].width/mainEl.clientWidth;
- const cv=document.createElement('canvas');cv.width=w;cv.height=h;const x=cv.getContext('2d');x.fillStyle=S.set.bg;x.fillRect(0,0,w,h);
- if(S.set.wall==='img'&&wallImg){const im=new Image();im.src=wallImg;await im.decode();const sc=Math.max(w/im.width,h/im.height);x.save();if(S.set.wBlur)x.filter=`blur(${S.set.wBlur*r}px)`;x.drawImage(im,(w-im.width*sc)/2,(h-im.height*sc)/2,im.width*sc,im.height*sc);x.restore()}
- if(S.set.wall){x.globalAlpha=(S.set.wDim??35)/100;x.fillStyle=S.set.bg;x.fillRect(0,0,w,h);x.globalAlpha=1}
- let y=0;parts.forEach(c=>{x.drawImage(c,0,y);y+=c.height});try{if(heatC.width)x.drawImage(heatC,0,0,heatC.width/(devicePixelRatio||1)*r,heatC.height/(devicePixelRatio||1)*r)}catch(e){}
- const s=new XMLSerializer().serializeToString(svg).replace('<svg','<svg xmlns="http://www.w3.org/2000/svg"').replace(/var\(--bg\)/g,S.set.bg);
- const img=new Image();img.src='data:image/svg+xml;charset=utf-8,'+encodeURIComponent(s.replace(/<svg([^>]*)>/,`<svg$1 width="${mainEl.clientWidth}" height="${mainEl.clientHeight}">`));await img.decode();x.drawImage(img,0,0,mainEl.clientWidth*r,mainEl.clientHeight*r);
+ const{cv,r}=await chartCanvas(),x=cv.getContext('2d');
  x.font=`${600} ${14*r}px Inter,sans-serif`;x.fillStyle=S.set.text;x.fillText(`${lbl(S.key)} · ${TFS.find(t=>t[0]===S.tf)?.[1]} · ${APP_NAME}`,10*r,22*r);
  const a=document.createElement('a');a.href=cv.toDataURL('image/png');a.download=`${lbl(S.key)}_${S.tf}_${Date.now()}.png`;document.body.appendChild(a);a.click();a.remove();toast('Ekran görüntüsü','PNG dosyası indirildi.','',2500)
 }catch(e){console.error(e);toast('Ekran görüntüsü alınamadı',String(e.message||e))}};
@@ -3212,7 +3226,7 @@ $('#brand').textContent=APP_NAME;paintIcons();renderTfFav();renderTools();render
 applyThemeUI();applyWall();
 if(ls.get('sideOpen',innerWidth>=1100)===false&&innerWidth>=700)$('#app').classList.add('noside');setSide(S.side,'init');
 applyUI();applyLayout();mkMain();rebuildInds();setTool(S.cursor);updUndo();loop();renderFav();updDemoBtn();
-(async()=>{await loadSymbols();renderWl();renderDet();await loadChart();openTicker('F');openTicker('S');openLiq();updWl();setTimeout(()=>{if(!welcome())tour()},1200)})();
+(async()=>{await loadSymbols();renderWl();renderDet();await loadChart();openTicker('F');openTicker('S');openLiq();updWl();await shareOpenFromHash();setTimeout(()=>{if(!S.shared&&!welcome())tour()},1200)})();
 // ---------------- v5: komut paleti (Ctrl+K) ----------------
 const trN=s=>String(s).toLocaleLowerCase('tr').normalize('NFD').replace(/[̀-ͯ]/g,'').replace(/ı/g,'i');
 function cmdItems(){const A=[];
@@ -3223,7 +3237,7 @@ function cmdItems(){const A=[];
  act('Emir defteri ve son işlemler','book',()=>{setSide('book');setMob('side')},'order book derinlik depth');act('Piyasa özeti (yükselenler / düşenler)','hot',()=>{setSide('hot');setMob('side')},'top gainers');
  act('İzleme listesi','list',()=>{setSide('wl');setMob('side')},'watchlist');act('Tarihe git','cal',()=>goDateDlg(),'tarih zaman','Alt+G');
  act('Ekran görüntüsü al','camera',()=>$('#shotBtn').click(),'screenshot resim');act('Tam ekran','full',()=>$('#fsBtn').click(),'fullscreen');
- act('Tüm çizim araçları','alltools',()=>toolsDlg(),'arac cizim');act('Profilim','star',()=>profileDlg(),'profil hesap yedek');act('Kendi göstergeni yükle','fx',()=>myEditor(),'gosterge yukle kod script pine');act('Borsa bağla (canlı işlem)','wallet',()=>brokerDlg(),'borsa binance bybit okx api baglan canli islem');LAYS.forEach(([k,t])=>act('Düzen: '+t,'lay'+k,()=>{S.lay=k;ls.set('lay',k);applyLayout()},'duzen coklu grafik pencere layout '+k));act('Yeni pencerede grafik aç','plus',()=>open(location.pathname+'?k='+encodeURIComponent(S.key)+'&tf='+encodeURIComponent(S.tf),'_blank','noopener'),'pencere yeni sekme');act('Tanıtım ekranını göster','star',()=>welcome(true),'tanitim hos geldin ozellikler');act('Tanıtım sayfası (web)','star',()=>open('tanitim/','_blank'),'tanitim sayfa web ana sayfa');act('Tüm çizimleri kaldır','trash',()=>$('#tools [data-t=clear]').click(),'sil temizle');
+ act('Tüm çizim araçları','alltools',()=>toolsDlg(),'arac cizim');act('Profilim','star',()=>profileDlg(),'profil hesap yedek');act('Paylaş (görsel kart / bağlantı)','share',()=>shareDlg(),'paylas instagram tiktok link baglanti gorsel');act('Kendi göstergeni yükle','fx',()=>myEditor(),'gosterge yukle kod script pine');act('Borsa bağla (canlı işlem)','wallet',()=>brokerDlg(),'borsa binance bybit okx api baglan canli islem');LAYS.forEach(([k,t])=>act('Düzen: '+t,'lay'+k,()=>{S.lay=k;ls.set('lay',k);applyLayout()},'duzen coklu grafik pencere layout '+k));act('Yeni pencerede grafik aç','plus',()=>open(location.pathname+'?k='+encodeURIComponent(S.key)+'&tf='+encodeURIComponent(S.tf),'_blank','noopener'),'pencere yeni sekme');act('Tanıtım ekranını göster','star',()=>welcome(true),'tanitim hos geldin ozellikler');act('Tanıtım sayfası (web)','star',()=>open('tanitim/','_blank'),'tanitim sayfa web ana sayfa');act('Tüm çizimleri kaldır','trash',()=>$('#tools [data-t=clear]').click(),'sil temizle');
  act('Klavye kısayolları','kbd',()=>helpDlg(),'kisayol tus');act('Kısa rehberi tekrar göster','help',()=>tour(true),'yardim tur egitim');
  act('Göstergeler','fx',()=>$('#indBtn').click(),'indikator indicator');
  TFS.forEach(([tf,sh,lo])=>A.push({g:'Zaman dilimi',t:lo,ic:'clock',f:()=>setTf(tf),kw:sh+' '+tf}));
@@ -3565,6 +3579,87 @@ $('#topMore').onclick=e=>{const t=$('#top'),h=id=>{const b=$('#'+id);return b&&g
 
 document.addEventListener('click',e=>{if(e.target.closest('[data-myadd]')){closeModal('mInd');setTimeout(()=>myEditor(),30)}});
 $('#prfBtn').onclick=()=>profileDlg();renderPrfBtn();
+// ================= paylaş: sosyal medya kartı + analiz bağlantısı =================
+async function chartCanvas(){const parts=[main.takeScreenshot(),...subs.map(p=>p.chart.takeScreenshot())],w=parts[0].width,h=parts.reduce((s,c)=>s+c.height,0),r=parts[0].width/mainEl.clientWidth;
+ const cv=document.createElement('canvas');cv.width=w;cv.height=h;const x=cv.getContext('2d');x.fillStyle=S.set.bg;x.fillRect(0,0,w,h);
+ if(S.set.wall==='img'&&wallImg){const im=new Image();im.src=wallImg;await im.decode();const sc=Math.max(w/im.width,h/im.height);x.save();if(S.set.wBlur)x.filter=`blur(${S.set.wBlur*r}px)`;x.drawImage(im,(w-im.width*sc)/2,(h-im.height*sc)/2,im.width*sc,im.height*sc);x.restore()}
+ if(S.set.wall){x.globalAlpha=(S.set.wDim??35)/100;x.fillStyle=S.set.bg;x.fillRect(0,0,w,h);x.globalAlpha=1}
+ let y=0;parts.forEach(c=>{x.drawImage(c,0,y);y+=c.height});try{if(heatC.width)x.drawImage(heatC,0,0,heatC.width/(devicePixelRatio||1)*r,heatC.height/(devicePixelRatio||1)*r)}catch(e){}
+ const s=new XMLSerializer().serializeToString(svg).replace('<svg','<svg xmlns="http://www.w3.org/2000/svg"').replace(/var\(--bg\)/g,S.set.bg);
+ const img=new Image();img.src='data:image/svg+xml;charset=utf-8,'+encodeURIComponent(s.replace(/<svg([^>]*)>/,`<svg$1 width="${mainEl.clientWidth}" height="${mainEl.clientHeight}">`));await img.decode();x.drawImage(img,0,0,mainEl.clientWidth*r,mainEl.clientHeight*r);return{cv,r}}
+const SHF={sq:['Kare · Instagram gönderisi',1080,1080],st:['Dikey · Hikâye / TikTok / Reels',1080,1920],wd:['Yatay · X / Telegram',1600,900]};
+const shRR=(x,a,b,w,h,r)=>{x.beginPath();x.moveTo(a+r,b);x.arcTo(a+w,b,a+w,b+h,r);x.arcTo(a+w,b+h,a,b+h,r);x.arcTo(a,b+h,a,b,r);x.arcTo(a,b,a+w,b,r);x.closePath()};
+function wrapTxt(x,t,maxW,maxL){const w=t.split(/\s+/),L=[];let cur='';w.forEach(word=>{const tt=cur?cur+' '+word:word;if(x.measureText(tt).width>maxW&&cur){L.push(cur);cur=word}else cur=tt});if(cur)L.push(cur);if(L.length>maxL){L.length=maxL;L[maxL-1]=L[maxL-1].replace(/.{0,2}$/,'…')}return L}
+async function shareCard(o){const[,W,H]=SHF[o.f],k=S.key,t=S.tick[k],last=t?.c??S.full.at(-1)?.close,ch=t?.p??0,dp=precOf(k),up=ch>=0,cv=document.createElement('canvas');cv.width=W;cv.height=H;const x=cv.getContext('2d');
+ const U=W/1080,P=Math.round(56*U),F='Inter,system-ui,-apple-system,Segoe UI,sans-serif';
+ // arka plan
+ const g=x.createLinearGradient(0,0,W,H);g.addColorStop(0,'#0b1020');g.addColorStop(1,'#0a1814');x.fillStyle=g;x.fillRect(0,0,W,H);
+ const gl=x.createRadialGradient(W*.85,H*.05,0,W*.85,H*.05,W*.9);gl.addColorStop(0,up?'rgba(34,176,125,.28)':'rgba(242,54,69,.26)');gl.addColorStop(1,'rgba(0,0,0,0)');x.fillStyle=gl;x.fillRect(0,0,W,H);
+ x.strokeStyle='rgba(255,255,255,.035)';x.lineWidth=1;for(let i=0;i<W;i+=60*U){x.beginPath();x.moveTo(i,0);x.lineTo(i,H);x.stroke()}for(let i=0;i<H;i+=60*U){x.beginPath();x.moveTo(0,i);x.lineTo(W,i);x.stroke()}
+ // üst: marka + tarih
+ let y=P;x.fillStyle='#2962ff';shRR(x,P,y,40*U,40*U,10*U);x.fill();x.strokeStyle='#fff';x.lineWidth=3.4*U;x.lineCap='round';x.lineJoin='round';x.beginPath();x.moveTo(P+9*U,y+27*U);x.lineTo(P+17*U,y+19*U);x.lineTo(P+23*U,y+24*U);x.lineTo(P+31*U,y+14*U);x.stroke();
+ x.fillStyle='#fff';x.font=`800 ${26*U}px ${F}`;x.textBaseline='middle';x.fillText(APP_NAME,P+54*U,y+20*U);
+ x.textAlign='right';x.fillStyle='#8b93a3';x.font=`500 ${22*U}px ${F}`;x.fillText(new Date().toLocaleString('tr-TR',{day:'2-digit',month:'long',year:'numeric',hour:'2-digit',minute:'2-digit'}),W-P,y+20*U);x.textAlign='left';
+ // sembol ve fiyat
+ y+=(o.f==='wd'?74:104)*U;const ex=EXN[mk(k).m]||'',tfn=TFS.find(q=>q[0]===S.tf)?.[1]||S.tf;
+ x.fillStyle='#fff';x.font=`800 ${(o.f==='wd'?40:60)*U}px ${F}`;x.textBaseline='alphabetic';x.fillText(lbl(k),P,y);const sw=x.measureText(lbl(k)).width;
+ x.font=`600 ${24*U}px ${F}`;x.fillStyle='#8b93a3';x.fillText(`${ex?ex+' · ':''}${tfn}`,P+sw+18*U,y-4*U);
+ if(last!=null){x.textAlign='right';x.font=`800 ${(o.f==='wd'?38:54)*U}px ${F}`;x.fillStyle='#fff';x.fillText(fmt(last,dp),W-P,y);x.font=`700 ${(o.f==='wd'?21:26)*U}px ${F}`;x.fillStyle=up?'#22b07d':'#f23645';x.fillText(`${up?'▲':'▼'} ${up?'+':''}${fmt(ch,2)}% · 24s`,W-P,y+(o.f==='wd'?32:40)*U);x.textAlign='left'}
+ // not
+ y+=(o.f==='wd'?22:44)*U;if(o.note){x.font=`700 ${(o.f==='wd'?24:36)*U}px ${F}`;x.fillStyle='#e8eaef';const L=wrapTxt(x,o.note,W-2*P,o.f==='st'?3:o.f==='wd'?1:2);y+=(o.f==='wd'?10:20)*U;L.forEach(l=>{y+=(o.f==='wd'?32:42)*U;x.fillText(l,P,y)});y+=8*U}
+ // pozisyon şeridi
+ const pos=o.pos&&S.demo.pos[k];let posH=0;if(pos){posH=70*U}
+ // alt kısım yüksekliği
+ const footH=(o.f==='wd'?64:90)*U,chY=y+(o.f==='wd'?16:26)*U,chH=H-chY-footH-P-(posH?posH+20*U:0);
+ // grafik
+ const{cv:cc}=await chartCanvas();x.save();shRR(x,P,chY,W-2*P,chH,24*U);x.fillStyle=S.set.bg;x.fill();x.clip();const sc=Math.min(Math.max((W-2*P)/cc.width,chH/cc.height),(W-2*P)/(cc.width*.6)),dw=cc.width*sc,dh=cc.height*sc;x.drawImage(cc,P+(W-2*P-dw),chY+(chH-dh)/2,dw,dh);x.restore();
+ x.strokeStyle='rgba(255,255,255,.12)';x.lineWidth=2*U;shRR(x,P,chY,W-2*P,chH,24*U);x.stroke();
+ let fy=chY+chH+20*U;
+ if(pos){const pl=upnl(k,pos),mg=pos.qty*pos.entry/pos.lev,pr=mg?pl/mg*100:0,lg=pos.side>0;x.fillStyle='rgba(255,255,255,.05)';shRR(x,P,fy,W-2*P,posH,16*U);x.fill();
+  x.fillStyle=lg?'#089981':'#f23645';shRR(x,P+16*U,fy+16*U,130*U,posH-32*U,9*U);x.fill();x.fillStyle='#fff';x.font=`800 ${21*U}px ${F}`;x.textAlign='center';x.textBaseline='middle';x.fillText(`${lg?'LONG':'SHORT'} ${pos.lev}x`,P+81*U,fy+posH/2);x.textAlign='left';
+  x.font=`600 ${22*U}px ${F}`;x.fillStyle='#aab2c0';x.fillText(`Giriş ${fmt(pos.entry,dp)}`,P+166*U,fy+posH/2);x.textAlign='right';x.font=`800 ${30*U}px ${F}`;x.fillStyle=pl>=0?'#22b07d':'#f23645';x.fillText(`${pl>=0?'+':''}${fmt(pr,2)}%`,W-P-20*U,fy+posH/2);x.textAlign='left';x.textBaseline='alphabetic';
+  x.font=`500 ${15*U}px ${F}`;x.fillStyle='#6b7385';x.fillText('Demo hesap',P+166*U,fy+posH-12*U);fy+=posH+20*U}
+ // alt bilgi
+ const pf=PRF();x.textBaseline='middle';const fyc=H-P-footH/2+10*U;
+ if(o.prof&&(pf.name||pf.user)){let ax=P;if(pf.av){try{const im=new Image();im.src=pf.av;await im.decode();x.save();x.beginPath();x.arc(P+30*U,fyc,30*U,0,7);x.clip();x.drawImage(im,P,fyc-30*U,60*U,60*U);x.restore();ax+=76*U}catch(e){}}else{x.fillStyle='#2962ff';x.beginPath();x.arc(P+30*U,fyc,30*U,0,7);x.fill();x.fillStyle='#fff';x.font=`800 ${24*U}px ${F}`;x.textAlign='center';x.fillText((pf.name||pf.user||'?').trim().split(/\s+/).map(w=>w[0]).join('').slice(0,2).toLocaleUpperCase('tr'),P+30*U,fyc+1);x.textAlign='left';ax+=76*U}
+  x.fillStyle='#fff';x.font=`700 ${26*U}px ${F}`;x.fillText(pf.name||('@'+pf.user),ax,fyc-(pf.name&&pf.user?14*U:0));if(pf.name&&pf.user){x.fillStyle='#8b93a3';x.font=`500 ${21*U}px ${F}`;x.fillText('@'+pf.user,ax,fyc+18*U)}}
+ x.textAlign='right';x.fillStyle='#8b93a3';x.font=`600 ${21*U}px ${F}`;x.fillText('Ücretsiz profesyonel grafik',W-P,fyc-14*U);x.fillStyle='#5b8cff';x.font=`800 ${23*U}px ${F}`;x.fillText(location.host+location.pathname.replace(/\/$/,''),W-P,fyc+16*U);x.textAlign='left';
+ return cv}
+// --- analiz bağlantısı (durumu adres içine sıkıştırır; sunucu gerekmez)
+const b64u=u8=>btoa(String.fromCharCode(...u8)).replace(/\+/g,'-').replace(/\//g,'_').replace(/=+$/,''),ub64u=s=>Uint8Array.from(atob(s.replace(/-/g,'+').replace(/_/g,'/')),c=>c.charCodeAt(0));
+async function zip8(str){const d=new TextEncoder().encode(str);if(!window.CompressionStream)return'j'+b64u(d);const cs=new Blob([d]).stream().pipeThrough(new CompressionStream('deflate-raw'));return'z'+b64u(new Uint8Array(await new Response(cs).arrayBuffer()))}
+async function unzip8(s){const t=s[0],u=ub64u(s.slice(1));if(t==='j')return new TextDecoder().decode(u);const ds=new Blob([u]).stream().pipeThrough(new DecompressionStream('deflate-raw'));return await new Response(ds).text()}
+async function shareLink(note){const st={v:1,k:S.key,tf:S.tf,n:note||'',d:S.draws.filter(d=>!d.hide),i:S.inds.filter(i=>!String(i.id).startsWith('my_')).map(({u,...r})=>r),by:PRF().name||PRF().user||''};
+ return location.origin+location.pathname+'#a='+await zip8(JSON.stringify(st))}
+async function shareOpenFromHash(){const m=/^#a=([A-Za-z0-9_-]+)/.exec(location.hash);if(!m)return;let st;try{st=JSON.parse(await unzip8(m[1]))}catch(e){toast('Bağlantı açılamadı','Paylaşılan analiz bozuk veya eksik.','',5000);return}
+ if(!st||!st.k)return;S.shared=st;S.inds=(st.i||[]).filter(o=>DEF[o.id]).map(o=>({...newInst(o.id),...o,u:uid()}));
+ if(st.tf)S.tf=st.tf;S.key=st.k;rebuildInds();await loadChart();
+ const b=document.createElement('div');b.id='shBar';b.innerHTML=`<span class="shbi">🔗</span><span class="shbt"><b>Paylaşılan analiz</b>${st.by?` · ${esc(st.by)}`:''}${st.n?` — ${esc(st.n)}`:''}</span><button type="button" class="btn sm" data-sh="save">Grafiğime kaydet</button><button type="button" class="btn g sm" data-sh="close">Kendi grafiğime dön</button>`;document.body.appendChild(b);
+ b.onclick=e=>{const a=e.target.closest('[data-sh]')?.dataset.sh;if(!a)return;if(a==='save'){const s=S.shared;S.shared=null;ls.set('key',S.key);ls.set('tf',S.tf);saveInds();ls.set('d_'+S.key,S.draws);history.replaceState(null,'',location.pathname+location.search);b.remove();toast('Kaydedildi','Analiz kendi grafiğinize eklendi.','',3000)}else{location.href=location.pathname+location.search}}}
+function shareDlg(){const hasPos=!!S.demo.pos[S.key],pf=PRF(),o={f:ls.get('shF','sq'),note:'',prof:!!(pf.name||pf.user),pos:hasPos};
+ dialog('Paylaş',`<div class="shw"><div class="shprev"><div class="shimg"><div class="empty">Hazırlanıyor…</div></div></div>
+ <div class="shopt"><div class="fld"><label>Biçim</label><div class="shfmt">${Object.entries(SHF).map(([k,v])=>`<button type="button" data-shf="${k}" class="${o.f===k?'on':''}"><i class="shr ${k}"></i><span>${v[0].split(' · ')[0]}</span><small>${v[0].split(' · ')[1]}</small></button>`).join('')}</div></div>
+ <div class="fld"><label for="shN">Başlık / yorum (isteğe bağlı)</label><textarea id="shN" rows="2" maxlength="120" placeholder="Örn. BTC destekten döndü, hedef 64.000"></textarea></div>
+ <label class="ck"><input type="checkbox" id="shP"${o.prof?' checked':''}${pf.name||pf.user?'':' disabled'}>Profilimi göster${pf.name||pf.user?'':' <a href="#" data-shprf="1">(önce profil oluştur)</a>'}</label>
+ ${hasPos?`<label class="ck"><input type="checkbox" id="shD" checked>Demo pozisyonumu göster</label>`:''}
+ <div class="shact"><button type="button" class="btn" data-sha="share">📤 Paylaş</button><button type="button" class="btn g" data-sha="dl">⬇ Görseli indir</button><button type="button" class="btn g" data-sha="copy">📋 Görseli kopyala</button></div>
+ <div class="shlink"><b>Analiz bağlantısı</b><span>Bağlantıyı açan kişi aynı sembolü, zaman dilimini, çizimleri ve göstergeleri görür.</span><div class="shli"><input id="shL" type="text" readonly value="Hazırlanıyor…"><button type="button" class="btn sm" data-sha="link">Kopyala</button></div></div></div></div>`,[{t:'Kapat',cls:'g'}],'bxl');
+ let cur=null,tm=null;const D=$('#dlgB');
+ const redraw=()=>{clearTimeout(tm);tm=setTimeout(async()=>{try{o.note=$('#shN').value.trim();o.prof=$('#shP').checked;o.pos=!!$('#shD')?.checked;cur=await shareCard(o);const im=D.querySelector('.shimg');im.innerHTML='';const i=new Image();i.src=cur.toDataURL('image/png');i.alt='Paylaşım görseli önizlemesi';im.appendChild(i);im.className='shimg '+o.f;$('#shL').value=await shareLink(o.note)}catch(e){console.error(e);D.querySelector('.shimg').innerHTML=`<div class="empty">Görsel oluşturulamadı: ${esc(e.message||e)}</div>`}},120)};
+ const blob=()=>new Promise(r=>cur.toBlob(r,'image/png')),fname=()=>`${lbl(S.key)}_${S.tf}_${APP_NAME}.png`;
+ D.addEventListener('input',redraw);D.addEventListener('change',redraw);
+ D.addEventListener('click',async e=>{const f=e.target.closest('[data-shf]'),a=e.target.closest('[data-sha]')?.dataset.sha;
+  if(e.target.closest('[data-shprf]')){e.preventDefault();closeModal('mDlg');setTimeout(profileDlg,30);return}
+  if(f){o.f=f.dataset.shf;ls.set('shF',o.f);D.querySelectorAll('[data-shf]').forEach(b=>b.classList.toggle('on',b===f));redraw();return}
+  if(!a)return;if(a==='link'){try{await navigator.clipboard.writeText($('#shL').value);toast('Bağlantı kopyalandı','Dilediğiniz yere yapıştırabilirsiniz.','',2500)}catch(_){$('#shL').select();document.execCommand('copy');toast('Bağlantı kopyalandı','','',2000)}return}
+  if(!cur)return;if(a==='dl'){const l=document.createElement('a');l.href=cur.toDataURL('image/png');l.download=fname();l.click();toast('Görsel indirildi',fname(),'',2500)}
+  else if(a==='copy'){try{await navigator.clipboard.write([new ClipboardItem({'image/png':blob()})]);toast('Görsel kopyalandı','Instagram, X veya Telegram’a yapıştırabilirsiniz.','',3000)}catch(_){toast('Kopyalanamadı','Tarayıcınız görsel kopyalamayı desteklemiyor; "Görseli indir"i kullanın.','',4000)}}
+  else if(a==='share'){const file=new File([await blob()],fname(),{type:'image/png'}),url=$('#shL').value,text=`${lbl(S.key)} analizi — ${APP_NAME}`;
+   if(navigator.canShare&&navigator.canShare({files:[file]})){try{await navigator.share({files:[file],title:text,text:text+'\n'+url})}catch(_){}}
+   else if(navigator.share){try{await navigator.share({title:text,text,url})}catch(_){}}else{const l=document.createElement('a');l.href=cur.toDataURL('image/png');l.download=fname();l.click();toast('Görsel indirildi','Bu tarayıcıda doğrudan paylaşım yok; görseli indirip paylaşabilirsiniz.','',4000)}}});
+ redraw()}
+
+$('#shareBtn').onclick=()=>shareDlg();
 }
 </script>
 </body>
