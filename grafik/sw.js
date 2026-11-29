@@ -1,5 +1,5 @@
 // TradingFortress servis çalışanı: alarm bildirimleri + çevrimdışı açılış
-const C='tf-v2',CORE=['./','./icons/icon-192.png','./icons/icon-512.png','./manifest.webmanifest'];
+const C='tf-v3',CORE=['./','./app/','./icons/icon-192.png','./icons/icon-512.png','./manifest.webmanifest'];
 self.addEventListener('install',e=>{e.waitUntil(caches.open(C).then(c=>c.addAll(CORE)).catch(()=>{}));self.skipWaiting()});
 self.addEventListener('activate',e=>e.waitUntil(caches.keys().then(ks=>Promise.all(ks.filter(k=>k!==C).map(k=>caches.delete(k)))).then(()=>self.clients.claim())));
 // Sayfa ve kendi dosyalarımız: önce ağ (her zaman en güncel sürüm), ağ yoksa önbellek. Borsa verilerine dokunulmaz.
