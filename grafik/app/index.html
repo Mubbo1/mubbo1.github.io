@@ -372,7 +372,6 @@ aside.wide .wr,aside.wide .wlh2{grid-template-columns:4px 22px minmax(0,1fr) 80p
 #mtabs{display:none}
 @media(max-width:700px){
  #app{grid-template-columns:minmax(0,1fr);grid-template-rows:44px minmax(0,1fr) 44px 48px}
- #center{grid-row:2}
  #tools{grid-row:3;flex-direction:row;border:0;border-top:1px solid var(--ln);padding:0 4px;overflow-x:auto;overflow-y:hidden}
  .tsep{width:1px;height:24px;margin:0 4px}
  aside{position:fixed;left:0;right:0;top:88px;bottom:48px;z-index:20;display:none;border:0}
@@ -3313,7 +3312,7 @@ function welcome(force){if(!force&&(ls.get('welcomed',false)||navigator.webdrive
  const nI=DEFS.length,nT=Object.keys(TOOLS).length,CK='<svg width="16" height="16" viewBox="0 0 16 16"><circle cx="8" cy="8" r="7.5" fill="#2962ff" fill-opacity=".15"/><path d="M4.8 8.2l2.1 2.1 4.3-4.6" fill="none" stroke="#5b8cff" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>';
  const SL=[
   ['Ücretsiz platform',`Profesyonel grafik araçları, ücretsiz.`,`${APP_NAME} paket, deneme süresi veya kredi kartı istemez. Tüm özellikler ilk günden açıktır.`,
-   ['<b>Abonelik yok</b> — ücretli paket veya kilitli özellik bulunmaz','<b>Reklam yok</b> — grafik alanı tamamen sizindir','<b>Üyelik gerekmez</b> — tarayıcıda açılır, hemen kullanılır']],
+   ['<b>Abonelik yok</b> — ücretli paket veya kilitli özellik bulunmaz','<b>Reklam yok</b> — grafik alanı tamamen sizindir','<b>Üyelik gerekmez</b> — '+(IN_APP?'uygulamayı aç, hemen kullan':'tarayıcıda açılır, hemen kullanılır')]],
   ['Limitsiz analiz','Gösterge ve çizimlerde sınır yok.','Ücretsiz paketlerde grafik başına 2 gösterge ve 3 alarm gibi sınırlar yaygındır. Burada bu sınırlar yoktur.',
    [`<b>${nI}+ gösterge ve strateji</b>, grafik başına sınırsız`,`<b>${nT}+ çizim aracı</b>, sınırsız çizim`,'<b>Strateji testi</b> — işlem sayısı, kazanma oranı, net getiri, maksimum düşüş']],
   ['Tekrar oynat','<span class="wbig">TEKRAR OYNAT</span><span class="wbig2">TÜM ZAMAN DİLİMLERİNDE <u>ÜCRETSİZ</u></span>','Geçmişe dönün, grafiği mum mum oynatın, kararlarınızı geçmiş piyasa verisinde test edin. Dakikalık grafikler dahil — hiçbir kısıtlama yok.',
